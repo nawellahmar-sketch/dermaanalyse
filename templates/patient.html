@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Patients — DermaAnalyse AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#00a8ff;--blue-dim:#0077bb;--bg:#0a1628;--card:#111e35;--border:#1a3050;--text:#e0eaf8;--muted:#5a7fa8;--sidebar:180px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;display:flex;min-height:100vh;}
+  .sidebar{width:var(--sidebar);background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;position:fixed;top:0;left:0;height:100vh;}
+  .brand{padding:0 20px 24px;border-bottom:1px solid var(--border);}
+  .brand-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--text);}
+  .brand-name span{color:var(--blue);}
+  .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+  nav{flex:1;padding:16px 0;}
+  nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:all .2s;border-left:3px solid transparent;}
+  nav a:hover{color:var(--text);background:rgba(0,168,255,0.05);}
+  nav a.active{color:var(--blue);border-left-color:var(--blue);background:rgba(0,168,255,0.08);}
+  nav a .icon{font-size:16px;width:20px;text-align:center;}
+  .sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);}
+  .logout-btn{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s;}
+  .logout-btn:hover{color:#ff6b6b;}
+  .main{margin-left:var(--sidebar);flex:1;padding:32px;}
+  .page-header{margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .page-header h1{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;}
+  .page-header p{font-size:13px;color:var(--muted);margin-top:4px;}
+  .search-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-size:13px;outline:none;width:220px;transition:border-color .2s;}
+  .search-box:focus{border-color:var(--blue);}
+  table{width:100%;border-collapse:collapse;}
+  .table-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  th{padding:12px 16px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:500;}
+  td{padding:13px 16px;font-size:13px;border-bottom:1px solid rgba(26,48,80,0.5);}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(0,168,255,0.03);}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.5px;}
+  .badge.malignant{background:rgba(255,77,77,0.15);color:#ff6b6b;border:1px solid rgba(255,77,77,0.3);}
+  .badge.benign{background:rgba(0,204,136,0.15);color:#00cc88;border:1px solid rgba(0,204,136,0.3);}
+  .thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--border);}
+  .empty{text-align:center;padding:48px;color:var(--muted);font-size:14px;}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-name">Derma<span>Analyse</span></div>
+    <div class="brand-sub">AI Platform</div>
+  </div>
+  <nav>
+    <a href="/dashboard"><span class="icon">📊</span> Dashboard</a>
+    <a href="/analyse"><span class="icon">🔬</span> Analyse</a>
+    <a href="/patients" class="active"><span class="icon">👥</span> Patients</a>
+    <a href="/settings"><span class="icon">⚙️</span> Paramètres</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/logout" class="logout-btn"><span>🚪</span> Déconnexion</a>
+  </div>
+</aside>
+<main class="main">
+  <div class="page-header">
+    <div>
+      <h1>Historique Patients</h1>
+      <p>{{ patients|length }} analyse(s) enregistrée(s)</p>
+    </div>
+    <input class="search-box" type="text" placeholder="🔍 Rechercher..." oninput="filterTable(this.value)">
+  </div>
+  <div class="table-wrap">
+    {% if patients %}
+    <table id="pTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Image</th>
+          <th>Résultat</th>
+          <th>Confiance</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td style="color:var(--muted)">{{ p.id }}</td>
+          <td><img src="/static/uploads/{{ p.image_path }}" class="thumb" onerror="this.src='';this.style.display='none'"></td>
+          <td><span class="badge {{ p.prediction | lower }}">{{ p.prediction }}</span></td>
+          <td>{{ p.confidence }}%</td>
+          <td style="color:var(--muted)">{{ p.date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">Aucun diagnostic enregistré pour l'instant.</div>
+    {% endif %}
+  </div>
+</main>
+<script>
+function filterTable(q){
+  const rows = document.querySelectorAll('#pTable tbody tr');
+  rows.forEach(r => r.style.display = r.innerText.toLowerCase().includes(q.toLowerCase()) ? '' : 'none');
+}
+</script>
+</body>
+</html>

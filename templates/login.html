@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaAnalyse AI — Connexion</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#00a8ff; --blue-dim:#0077bb; --bg:#0a1628; --card:#111e35; --border:#1a3050; --text:#e0eaf8; --muted:#5a7fa8; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,168,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,168,255,0.04) 1px,transparent 1px);background-size:40px 40px;animation:gridMove 20s linear infinite;pointer-events:none;}
+  @keyframes gridMove{to{background-position:40px 40px;}}
+  .glow-orb{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,255,0.12) 0%,transparent 70%);top:-100px;left:-100px;pointer-events:none;}
+  .glow-orb-2{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,255,0.08) 0%,transparent 70%);bottom:-80px;right:-80px;pointer-events:none;}
+  .login-wrap{position:relative;z-index:1;width:100%;max-width:420px;padding:20px;animation:fadeUp 0.6s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+  .logo-area{text-align:center;margin-bottom:32px;}
+  .logo-icon{width:64px;height:64px;background:linear-gradient(135deg,var(--blue),var(--blue-dim));border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px;box-shadow:0 0 30px rgba(0,168,255,0.3);}
+  .logo-title{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--text);letter-spacing:1px;}
+  .logo-title span{color:var(--blue);}
+  .logo-sub{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+  .card h2{font-family:'Rajdhani',sans-serif;font-size:20px;color:var(--text);margin-bottom:24px;}
+  .form-group{margin-bottom:18px;}
+  label{display:block;font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  input[type=text],input[type=password]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;transition:border-color .2s,box-shadow .2s;outline:none;}
+  input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,168,255,0.15);}
+  .btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--blue),var(--blue-dim));color:#fff;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;border:none;border-radius:8px;cursor:pointer;transition:opacity .2s,transform .1s,box-shadow .2s;margin-top:8px;box-shadow:0 4px 20px rgba(0,168,255,0.3);}
+  .btn-login:hover{opacity:.9;box-shadow:0 6px 25px rgba(0,168,255,0.45);}
+  .btn-login:active{transform:scale(0.98);}
+  .alert{background:rgba(255,80,80,0.1);border:1px solid rgba(255,80,80,0.3);color:#ff6b6b;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:18px;}
+</style>
+</head>
+<body>
+<div class="glow-orb"></div>
+<div class="glow-orb-2"></div>
+<div class="login-wrap">
+  <div class="logo-area">
+    <div class="logo-icon">🔬</div>
+    <div class="logo-title">Derma<span>Analyse</span></div>
+    <div class="logo-sub">AI Diagnostic Platform</div>
+  </div>
+  <div class="card">
+    <h2>Connexion</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}
+    {% endwith %}
+    <form method="POST">
+      <div class="form-group">
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="username" placeholder="admin" required>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-login">SE CONNECTER</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

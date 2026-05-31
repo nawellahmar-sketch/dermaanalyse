@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Analyse — DermaAnalyse AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#00a8ff;--blue-dim:#0077bb;--bg:#0a1628;--card:#111e35;--border:#1a3050;--text:#e0eaf8;--muted:#5a7fa8;--sidebar:180px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;display:flex;min-height:100vh;}
+  .sidebar{width:var(--sidebar);background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;position:fixed;top:0;left:0;height:100vh;}
+  .brand{padding:0 20px 24px;border-bottom:1px solid var(--border);}
+  .brand-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--text);}
+  .brand-name span{color:var(--blue);}
+  .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+  nav{flex:1;padding:16px 0;}
+  nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:all .2s;border-left:3px solid transparent;}
+  nav a:hover{color:var(--text);background:rgba(0,168,255,0.05);}
+  nav a.active{color:var(--blue);border-left-color:var(--blue);background:rgba(0,168,255,0.08);}
+  nav a .icon{font-size:16px;width:20px;text-align:center;}
+  .sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);}
+  .logout-btn{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s;}
+  .logout-btn:hover{color:#ff6b6b;}
+  .main{margin-left:var(--sidebar);flex:1;padding:32px;max-width:760px;}
+  .page-header{margin-bottom:28px;}
+  .page-header h1{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;}
+  .page-header p{font-size:13px;color:var(--muted);margin-top:4px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:20px;}
+  .upload-zone{border:2px dashed var(--border);border-radius:10px;padding:48px 24px;text-align:center;cursor:pointer;transition:all .2s;position:relative;}
+  .upload-zone:hover,.upload-zone.drag{border-color:var(--blue);background:rgba(0,168,255,0.04);}
+  .upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+  .upload-icon{font-size:40px;margin-bottom:12px;}
+  .upload-text{font-size:14px;color:var(--muted);}
+  .upload-text strong{color:var(--blue);}
+  #preview-wrap{display:none;margin-top:16px;}
+  #preview{max-width:100%;max-height:250px;border-radius:8px;border:1px solid var(--border);}
+  .btn{padding:12px 28px;background:linear-gradient(135deg,var(--blue),var(--blue-dim));color:#fff;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;border:none;border-radius:8px;cursor:pointer;transition:opacity .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(0,168,255,0.3);width:100%;margin-top:16px;}
+  .btn:hover{opacity:.9;box-shadow:0 6px 25px rgba(0,168,255,0.45);}
+  /* Result */
+  .result-card{border-radius:12px;padding:24px;text-align:center;}
+  .result-card.malignant{background:rgba(255,77,77,0.08);border:1px solid rgba(255,77,77,0.3);}
+  .result-card.benign{background:rgba(0,204,136,0.08);border:1px solid rgba(0,204,136,0.3);}
+  .result-badge{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;margin:8px 0;}
+  .result-badge.malignant{color:#ff6b6b;}
+  .result-badge.benign{color:#00cc88;}
+  .result-conf{font-size:13px;color:var(--muted);}
+  .conf-bar{height:8px;background:var(--border);border-radius:4px;margin:12px 0 4px;overflow:hidden;}
+  .conf-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+  .conf-fill.malignant{background:linear-gradient(90deg,#ff4d4d,#cc2200);}
+  .conf-fill.benign{background:linear-gradient(90deg,#00cc88,#008855);}
+  .result-img{max-width:200px;border-radius:8px;margin-bottom:16px;border:1px solid var(--border);}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-name">Derma<span>Analyse</span></div>
+    <div class="brand-sub">AI Platform</div>
+  </div>
+  <nav>
+    <a href="/dashboard"><span class="icon">📊</span> Dashboard</a>
+    <a href="/analyse" class="active"><span class="icon">🔬</span> Analyse</a>
+    <a href="/patients"><span class="icon">👥</span> Patients</a>
+    <a href="/settings"><span class="icon">⚙️</span> Paramètres</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/logout" class="logout-btn"><span>🚪</span> Déconnexion</a>
+  </div>
+</aside>
+<main class="main">
+  <div class="page-header">
+    <h1>Analyse IA</h1>
+    <p>Soumettez une image de lésion cutanée pour diagnostic</p>
+  </div>
+
+  {% if result %}
+  <div class="result-card {{ result.label | lower }}">
+    <img src="/static/uploads/{{ result.image }}" class="result-img">
+    <div>Résultat du diagnostic</div>
+    <div class="result-badge {{ result.label | lower }}">
+      {% if result.label == 'Malignant' %}⚠️ Malin{% else %}✅ Bénin{% endif %}
+    </div>
+    <div class="conf-bar"><div class="conf-fill {{ result.label | lower }}" style="width:{{ result.confidence }}%"></div></div>
+    <div class="result-conf">Confiance : {{ result.confidence }}%</div>
+  </div>
+  <br>
+  {% endif %}
+
+  <div class="card">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="upload-zone" id="dropZone">
+        <input type="file" name="image" accept="image/*" id="fileInput" required>
+        <div class="upload-icon">🖼️</div>
+        <div class="upload-text"><strong>Cliquez</strong> ou glissez une image ici</div>
+        <div class="upload-text" style="font-size:12px;margin-top:6px;">JPG, PNG — max 10MB</div>
+        <div id="preview-wrap"><img id="preview"></div>
+      </div>
+      <button type="submit" class="btn">🔬 LANCER L'ANALYSE</button>
+    </form>
+  </div>
+</main>
+<script>
+  const inp = document.getElementById('fileInput');
+  const prev = document.getElementById('preview');
+  const prevWrap = document.getElementById('preview-wrap');
+  inp.addEventListener('change', () => {
+    const f = inp.files[0];
+    if(f){ prev.src = URL.createObjectURL(f); prevWrap.style.display='block'; }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Paramètres — DermaAnalyse AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#00a8ff;--blue-dim:#0077bb;--bg:#0a1628;--card:#111e35;--border:#1a3050;--text:#e0eaf8;--muted:#5a7fa8;--sidebar:180px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;display:flex;min-height:100vh;}
+  .sidebar{width:var(--sidebar);background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;position:fixed;top:0;left:0;height:100vh;}
+  .brand{padding:0 20px 24px;border-bottom:1px solid var(--border);}
+  .brand-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--text);}
+  .brand-name span{color:var(--blue);}
+  .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+  nav{flex:1;padding:16px 0;}
+  nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:all .2s;border-left:3px solid transparent;}
+  nav a:hover{color:var(--text);background:rgba(0,168,255,0.05);}
+  nav a.active{color:var(--blue);border-left-color:var(--blue);background:rgba(0,168,255,0.08);}
+  nav a .icon{font-size:16px;width:20px;text-align:center;}
+  .sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);}
+  .logout-btn{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s;}
+  .logout-btn:hover{color:#ff6b6b;}
+  .main{margin-left:var(--sidebar);flex:1;padding:32px;max-width:640px;}
+  .page-header{margin-bottom:28px;}
+  .page-header h1{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;}
+  .page-header p{font-size:13px;color:var(--muted);margin-top:4px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:16px;}
+  .card-title{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+  .form-group{margin-bottom:16px;}
+  label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  input[type=text],input[type=password]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+  input:focus{border-color:var(--blue);}
+  .info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(26,48,80,0.5);font-size:13px;}
+  .info-row:last-child{border-bottom:none;}
+  .info-label{color:var(--muted);}
+  .info-val{color:var(--text);}
+  .badge-ok{background:rgba(0,204,136,0.15);color:#00cc88;border:1px solid rgba(0,204,136,0.3);padding:2px 8px;border-radius:10px;font-size:11px;}
+  .btn{padding:10px 20px;background:linear-gradient(135deg,var(--blue),var(--blue-dim));color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;border:none;border-radius:8px;cursor:pointer;transition:opacity .2s;}
+  .btn:hover{opacity:.9;}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-name">Derma<span>Analyse</span></div>
+    <div class="brand-sub">AI Platform</div>
+  </div>
+  <nav>
+    <a href="/dashboard"><span class="icon">📊</span> Dashboard</a>
+    <a href="/analyse"><span class="icon">🔬</span> Analyse</a>
+    <a href="/patients"><span class="icon">👥</span> Patients</a>
+    <a href="/settings" class="active"><span class="icon">⚙️</span> Paramètres</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/logout" class="logout-btn"><span>🚪</span> Déconnexion</a>
+  </div>
+</aside>
+<main class="main">
+  <div class="page-header">
+    <h1>Paramètres</h1>
+    <p>Configuration de l'application</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗄️ Base de Données</div>
+    <div class="info-row"><span class="info-label">Hôte</span><span class="info-val">localhost</span></div>
+    <div class="info-row"><span class="info-label">Base</span><span class="info-val">dermaanalyse</span></div>
+    <div class="info-row"><span class="info-label">Utilisateur</span><span class="info-val">root</span></div>
+    <div class="info-row"><span class="info-label">Statut</span><span class="badge-ok">Connecté</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🤖 Modèle IA</div>
+    <div class="info-row"><span class="info-label">Modèle</span><span class="info-val">VGG16 Melanoma</span></div>
+    <div class="info-row"><span class="info-label">Fichier</span><span class="info-val">vgg16_melanoma_model.h5</span></div>
+    <div class="info-row"><span class="info-label">Input</span><span class="info-val">224×224 px</span></div>
+    <div class="info-row"><span class="info-label">Statut</span><span class="badge-ok">Chargé</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔑 Changer le mot de passe</div>
+    <form method="POST" action="/settings">
+      <div class="form-group">
+        <label>Ancien mot de passe</label>
+        <input type="password" name="old_password" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label>Nouveau mot de passe</label>
+        <input type="password" name="new_password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn">ENREGISTRER</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>
